@@ -32,8 +32,6 @@ public class GradesController : ControllerBase
     {
         var grade = await _db.Grades.FindAsync(request.Id);
         if (grade is null) return NotFound($"Grado {request.Id} no existe.");
-        if (await _db.Students.AnyAsync(s => s.GradeId == request.Id))
-            return Conflict("El grado tiene estudiantes y no se puede eliminar.");
 
         _db.Grades.Remove(grade);
         await _db.SaveChangesAsync();

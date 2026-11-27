@@ -32,8 +32,6 @@ public class CoursesController : ControllerBase
     {
         var course = await _db.Courses.FindAsync(request.Id);
         if (course is null) return NotFound($"Curso {request.Id} no existe.");
-        if (await _db.Enrollments.AnyAsync(e => e.CourseId == request.Id))
-            return Conflict("El curso tiene matrículas y no se puede eliminar.");
 
         _db.Courses.Remove(course);
         await _db.SaveChangesAsync();
@@ -50,12 +48,6 @@ public class CoursesController : ControllerBase
         var missing = ids.Except(courses.Select(c => c.Id)).ToList();
         if (missing.Count > 0)
             return NotFound($"Cursos inexistentes: {string.Join(", ", missing)}.");
-
-        var enrolled = await _db.Enrollments
-            .Where(e => ids.Contains(e.CourseId))
-            .Select(e => e.CourseId).Distinct().ToListAsync();
-        if (enrolled.Count > 0)
-            return Conflict($"Cursos con matrículas: {string.Join(", ", enrolled)}.");
 
         _db.Courses.RemoveRange(courses);
         await _db.SaveChangesAsync();
