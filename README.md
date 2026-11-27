@@ -17,14 +17,14 @@ Ajusta `ConnectionStrings:DefaultConnection` en `Api/appsettings.json` si no usa
 | # | Operación | Endpoint |
 |---|-----------|----------|
 | 1 | Insertar Curso | POST /api/courses/insert |
-| 2 | Eliminar Curso | POST /api/courses/delete |
+| 2 | Eliminar Curso | DELETE /api/courses/delete |
 | 3 | Insertar Grado | POST /api/grades/insert |
-| 4 | Eliminar Grado | POST /api/grades/delete |
+| 4 | Eliminar Grado | DELETE /api/grades/delete |
 | 5 | Insertar Estudiante | POST /api/students/insert |
 | 6 | Actualizar Datos Contacto | PUT /api/students/update-contact |
 | 7 | Actualizar Datos Personales | PUT /api/students/update-personal |
 | 8 | Insertar Lista de Estudiantes por grado | POST /api/students/insert-list |
-| 9 | Eliminar Lista de Cursos | POST /api/courses/delete-list |
+| 9 | Eliminar Lista de Cursos | DELETE /api/courses/delete-list |
 | 10 | Matricular | POST /api/enrollments/enroll |
 
 Los Request están en `Api/Requests/Requests.cs`.

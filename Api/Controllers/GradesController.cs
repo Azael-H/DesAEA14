@@ -27,8 +27,8 @@ public class GradesController : ControllerBase
     }
 
     // 4. Eliminar Grado
-    [HttpPost("delete")]
-    public async Task<IActionResult> Delete(DeleteGradeRequest request)
+    [HttpDelete("delete")]
+    public async Task<IActionResult> Delete([FromBody] DeleteGradeRequest request)
     {
         var grade = await _db.Grades.FindAsync(request.Id);
         if (grade is null) return NotFound($"Grado {request.Id} no existe.");

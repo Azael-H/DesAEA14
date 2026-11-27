@@ -27,8 +27,8 @@ public class CoursesController : ControllerBase
     }
 
     // 2. Eliminar Curso
-    [HttpPost("delete")]
-    public async Task<IActionResult> Delete(DeleteCourseRequest request)
+    [HttpDelete("delete")]
+    public async Task<IActionResult> Delete([FromBody] DeleteCourseRequest request)
     {
         var course = await _db.Courses.FindAsync(request.Id);
         if (course is null) return NotFound($"Curso {request.Id} no existe.");
@@ -41,8 +41,8 @@ public class CoursesController : ControllerBase
     }
 
     // 9. Eliminar Lista de Cursos
-    [HttpPost("delete-list")]
-    public async Task<IActionResult> DeleteList(DeleteCourseListRequest request)
+    [HttpDelete("delete-list")]
+    public async Task<IActionResult> DeleteList([FromBody] DeleteCourseListRequest request)
     {
         var ids = request.Courses.Select(c => c.Id).Distinct().ToList();
         var courses = await _db.Courses.Where(c => ids.Contains(c.Id)).ToListAsync();
